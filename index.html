@@ -793,7 +793,7 @@ html[data-theme="light"] .wa-big small { color: #128c4a; }
 .viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; margin-bottom: 16px; border-radius: 14px; border: 1px solid rgba(255,211,107,.5); background: rgba(214,164,60,.1); }
 .viewer-bar b { font-size: 18px; }
 .viewer-bar__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-body.is-quote-viewer .wiz__steps, body.is-quote-viewer #quoteSend, body.is-quote-viewer #quoteBack, body.is-quote-viewer #quotePdf, body.is-quote-viewer .wiz__note,
+body.is-quote-viewer .snow, body.is-quote-viewer .wiz__steps, body.is-quote-viewer #quoteSend, body.is-quote-viewer #quoteBack, body.is-quote-viewer #quotePdf, body.is-quote-viewer .wiz__note,
 body.is-quote-viewer .contact__head { display: none !important; }
 
 </style>
@@ -1118,7 +1118,8 @@ body.is-quote-viewer .contact__head { display: none !important; }
                 <div class="viewer-bar" id="viewerBar" hidden>
                   <b id="viewerTitle"></b>
                   <div class="viewer-bar__btns">
-                    <button class="btn btn--red" type="button" id="viewerPdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="viewer.pdf"></span></button>
+                    <button class="btn btn--red" type="button" id="viewerOpen"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="viewer.open"></span></button>
+                    <button class="btn btn--ghost" type="button" id="viewerPdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="viewer.pdf"></span></button>
                     <a class="btn btn--wa" id="viewerClient" href="#" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTE3LjQ3MiAxNC4zODJjLS4yOTctLjE0OS0xLjc1OC0uODY3LTIuMDMtLjk2Ny0uMjczLS4wOTktLjQ3MS0uMTQ4LS42Ny4xNS0uMTk3LjI5Ny0uNzY3Ljk2Ni0uOTQgMS4xNjQtLjE3My4xOTktLjM0Ny4yMjMtLjY0NC4wNzUtLjI5Ny0uMTUtMS4yNTUtLjQ2My0yLjM5LTEuNDc1LS44ODMtLjc4OC0xLjQ4LTEuNzYxLTEuNjUzLTIuMDU5LS4xNzMtLjI5Ny0uMDE4LS40NTguMTMtLjYwNi4xMzQtLjEzMy4yOTgtLjM0Ny40NDYtLjUyLjE0OS0uMTc0LjE5OC0uMjk4LjI5OC0uNDk3LjA5OS0uMTk4LjA1LS4zNzEtLjAyNS0uNTItLjA3NS0uMTQ5LS42NjktMS42MTItLjkxNi0yLjIwNy0uMjQyLS41NzktLjQ4Ny0uNS0uNjY5LS41MS0uMTczLS4wMDgtLjM3MS0uMDEtLjU3LS4wMS0uMTk4IDAtLjUyLjA3NC0uNzkyLjM3Mi0uMjcyLjI5Ny0xLjA0IDEuMDE2LTEuMDQgMi40NzkgMCAxLjQ2MiAxLjA2NSAyLjg3NSAxLjIxMyAzLjA3NC4xNDkuMTk4IDIuMDk2IDMuMiA1LjA3NyA0LjQ4Ny43MDkuMzA2IDEuMjYyLjQ4OSAxLjY5NC42MjUuNzEyLjIyNyAxLjM2LjE5NSAxLjg3MS4xMTguNTcxLS4wODUgMS43NTgtLjcxOSAyLjAwNi0xLjQxMy4yNDgtLjY5NC4yNDgtMS4yODkuMTczLTEuNDEzLS4wNzQtLjEyNC0uMjcyLS4xOTgtLjU3LS4zNDdtLTUuNDIxIDcuNDAzaC0uMDA0YTkuODcgOS44NyAwIDAxLTUuMDMxLTEuMzc4bC0uMzYxLS4yMTQtMy43NDEuOTgyLjk5OC0zLjY0OC0uMjM1LS4zNzRhOS44NiA5Ljg2IDAgMDEtMS41MS01LjI2Yy4wMDEtNS40NSA0LjQzNi05Ljg4NCA5Ljg4OC05Ljg4NCAyLjY0IDAgNS4xMjIgMS4wMyA2Ljk4OCAyLjg5OGE5LjgyNSA5LjgyNSAwIDAxMi44OTMgNi45OTRjLS4wMDMgNS40NS00LjQzNyA5Ljg4NC05Ljg4NSA5Ljg4NG04LjQxMy0xOC4yOTdBMTEuODE1IDExLjgxNSAwIDAwMTIuMDUgMEM1LjQ5NSAwIC4xNiA1LjMzNS4xNTcgMTEuODkyYzAgMi4wOTYuNTQ3IDQuMTQyIDEuNTg4IDUuOTQ1TC4wNTcgMjRsNi4zMDUtMS42NTRhMTEuODgyIDExLjg4MiAwIDAwNS42ODMgMS40NDhoLjAwNWM2LjU1NCAwIDExLjg5LTUuMzM1IDExLjg5My0xMS44OTNhMTEuODIxIDExLjgyMSAwIDAwLTMuNDgtOC40MTNaIi8+PC9zdmc+Cg==" alt="" width="20" height="20"><span data-i18n="viewer.client"></span></a>
                   </div>
                 </div>
@@ -1756,7 +1757,8 @@ window.I18N = {
     'wa.title': 'عرض سعر — Ahmed Sayed Attia',
     'wa.pdf': 'ملف عرض السعر (PDF)',
     'viewer.title': 'عرض سعر مُرسل من {name}',
-    'viewer.pdf': 'تحميل عرض السعر (PDF)',
+    'viewer.open': 'فتح ملف PDF',
+    'viewer.pdf': 'تحميل PDF',
     'viewer.client': 'كلّم العميل على واتساب',
     'viewer.bad': 'اللينك ده ناقص أو اتغيّر، ومش هينفع يفتح عرض السعر.',
     'currency': 'جنيه',
@@ -1951,7 +1953,8 @@ window.I18N = {
     'wa.title': 'Price quote — Ahmed Sayed Attia',
     'wa.pdf': 'Quote file (PDF)',
     'viewer.title': 'Quote sent by {name}',
-    'viewer.pdf': 'Download quote (PDF)',
+    'viewer.open': 'Open the PDF',
+    'viewer.pdf': 'Download PDF',
     'viewer.client': 'Message the client on WhatsApp',
     'viewer.bad': 'This link is incomplete or was changed, so the quote can\'t be opened.',
     'currency': 'EGP',
@@ -2998,7 +3001,7 @@ window.TERMS = {
     const el = $('#intro');
     let seen = false;
     try { seen = sessionStorage.getItem('asa_intro') === '1'; sessionStorage.setItem('asa_intro', '1'); } catch { /* ignore */ }
-    if (seen || reduceMotion) { el.remove(); document.body.classList.remove('is-loading'); return; }
+    if (seen || reduceMotion || params.get('quote')) { el.remove(); document.body.classList.remove('is-loading'); return; }
     el.classList.add('play');
     setTimeout(() => { el.classList.add('out'); document.body.classList.remove('is-loading'); }, 1500);
     setTimeout(() => el.remove(), 2100);
@@ -3172,7 +3175,7 @@ window.TERMS = {
     };
     api.boot = () => {
       $('#soundFab').hidden = false;
-      if (off()) return sync();
+      if (off() || params.get('quote')) return sync();
       api.on = true;
       music.start();
       ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, first, true));
@@ -3274,6 +3277,23 @@ window.TERMS = {
       $('#viewerPdf').hidden = true;
     }
   }
+  // Open the PDF itself (phone/computer PDF viewer, where it can also be saved or shared)
+  $('#viewerOpen').addEventListener('click', async () => {
+    const btn = $('#viewerOpen');
+    if (!canPdf()) return printQuote();
+    const ready = pdfCache && pdfCache.key === pdfKey();
+    const win = ready ? null : window.open('', '_blank'); // open the tab during the tap so it isn't blocked
+    setBusy(btn, true);
+    try {
+      const f = await makePdf();
+      const url = URL.createObjectURL(f.blob);
+      if (win) win.location.href = url;
+      else if (!window.open(url, '_blank')) location.href = url;
+    } catch {
+      if (win) win.close();
+      printQuote();
+    } finally { setBusy(btn, false); }
+  });
   $('#viewerPdf').addEventListener('click', () => $('#quotePdf').click());
 
 
