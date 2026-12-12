@@ -1732,7 +1732,7 @@ window.I18N = {
     'quote.send': 'أوافق وأرسل على واتساب',
     'quote.pdf': 'تحميل عرض السعر (PDF)',
     'quote.back': 'تعديل التفاصيل',
-    'quote.note': 'على الموبايل: هتظهرلك قايمة المشاركة، اختار واتساب وبعدين محادثة أحمد، وهيتبعت ملف عرض السعر PDF مع الرسالة ولينك InstaPay. على الكمبيوتر: هتتفتح محادثة واتساب فيها الرسالة ولينك InstaPay، وملف الـ PDF هينزل عندك، ارفقه في نفس المحادثة.',
+    'quote.note': 'زرار واتساب بيفتح محادثة أحمد على طول وفيها كل التفاصيل والسعر ولينك InstaPay. ولو حابب، نزّل ملف عرض السعر PDF وابعته في نفس المحادثة.',
     'form.link': 'لينك الفيديو للمراجعة (اختياري)',
     'form.linkHint': 'لو عندك فيديو عايز أحمد يراجعه أو يشتغل عليه، ارفعه على Google Drive أو WeTransfer أو YouTube وحط اللينك هنا.',
     'err.link': 'اللينك مش صحيح، لازم يبدأ بـ https://',
@@ -1922,7 +1922,7 @@ window.I18N = {
     'quote.send': 'Agree & send on WhatsApp',
     'quote.pdf': 'Download quote (PDF)',
     'quote.back': 'Edit details',
-    'quote.note': 'On your phone: the share menu opens; choose WhatsApp, then Ahmed\'s chat, and the quote PDF is sent with the message and the InstaPay link. On a computer: the WhatsApp chat opens with the message and the InstaPay link, and the PDF downloads; attach it in the same chat.',
+    'quote.note': 'The WhatsApp button opens Ahmed\'s chat directly with all the details, the price and the InstaPay link. If you like, download the quote PDF and send it in the same chat.',
     'form.link': 'Video link for review (optional)',
     'form.linkHint': 'If you have a video you want Ahmed to review or work on, upload it to Google Drive, WeTransfer or YouTube and paste the link here.',
     'err.link': 'That link is not valid; it must start with https://',
@@ -2770,10 +2770,6 @@ window.TERMS = {
     if (busy) { btn.dataset.label = label.textContent; label.textContent = t('quote.pdfWorking'); btn.disabled = true; }
     else { if (btn.dataset.label) label.textContent = btn.dataset.label; btn.disabled = false; }
   }
-  // Can this device share a PDF straight into an app like WhatsApp?
-  const canShareFiles = () => {
-    try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch { return false; }
-  };
   function warmPdf() { if (canPdf() && brief && quoteMeta) makePdf().catch(() => {}); }
 
   $('#quotePdf').addEventListener('click', async () => {
@@ -2786,31 +2782,10 @@ window.TERMS = {
     finally { setBusy(btn, false); }
   });
 
-  $('#quoteSend').addEventListener('click', async () => {
+  // Send: open Ahmed's WhatsApp chat directly with the full request (details, price, InstaPay link).
+  $('#quoteSend').addEventListener('click', () => {
     if (!brief || !C.contact.whatsapp) return;
-    const text = waMessage();
-    const waUrl = `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(text)}`;
-    const btn = $('#quoteSend');
-    if (canPdf() && canShareFiles()) {
-      // Phones: send the PDF + the message (with the InstaPay link) together; the client picks WhatsApp → Ahmed.
-      setBusy(btn, true);
-      try {
-        const f = await makePdf();
-        const file = new File([f.blob], f.name, { type: 'application/pdf' });
-        await navigator.share({ files: [file], text, title: t('wa.title') });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-        window.open(waUrl, '_blank', 'noopener');
-      } finally { setBusy(btn, false); }
-      return;
-    }
-    // Computers: open the WhatsApp chat with the full message, and download the PDF to attach.
-    window.open(waUrl, '_blank', 'noopener');
-    if (!canPdf()) return;
-    setBusy(btn, true);
-    try { const f = await makePdf(); downloadBlob(f.blob, f.name); } catch { /* the message already has everything */ }
-    finally { setBusy(btn, false); }
+    window.open(`https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(waMessage())}`, '_blank', 'noopener');
   });
 
   // ---------- routing (hash) with cinematic page transitions ----------
