@@ -2666,7 +2666,7 @@ window.TERMS = {
     const lines = [
       `*${t('wa.title')}*`,
       `${t('quote.no')}: ${quoteMeta.no}`,
-      currentQuoteLink() ? `📄 ${t('wa.pdf')}:\n${currentQuoteLink()}` : null,
+      currentQuoteLink() ? `${t('wa.pdf')}:\n${currentQuoteLink()}` : null,
       '',
       `• ${t('quote.client')}: ${b.name}`,
       `• ${t('quote.phone')}: ${b.phone}`,
@@ -2837,13 +2837,32 @@ window.TERMS = {
     return JSON.parse(new TextDecoder().decode(bytes));
   }
   let quoteLink = '';
+  // Shorten with is.gd (free, no account). JSONP, so it works from a static page; falls back to the long link.
+  function shorten(longUrl) {
+    return new Promise((resolve) => {
+      const cb = `__isgd${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      const sc = document.createElement('script');
+      const done = (v) => { clearTimeout(timer); delete window[cb]; sc.remove(); resolve(v); };
+      const timer = setTimeout(() => done(''), 7000);
+      window[cb] = (r) => done(r && /^https:\/\/is\.gd\/\w+$/.test(r.shorturl) ? r.shorturl : '');
+      sc.onerror = () => done('');
+      sc.src = `https://is.gd/create.php?format=json&callback=${cb}&url=${encodeURIComponent(longUrl)}`;
+      document.head.append(sc);
+    });
+  }
   function prepareQuoteLink() {
     quoteLink = '';
     if (!siteBase() || !brief || !quoteMeta) return;
     const key = pdfKey();
-    packQuote().then((d) => { if (pdfKey() === key) quoteLink = `${siteBase()}?quote=${d}#/contact`; }).catch(() => {});
+    packQuote()
+      .then((d) => {
+        const long = `${siteBase()}?quote=${d}`;
+        if (pdfKey() === key) quoteLink = long;
+        return shorten(long).then((short) => { if (short && pdfKey() === key) quoteLink = short; });
+      })
+      .catch(() => {});
   }
-  const currentQuoteLink = () => quoteLink || (siteBase() ? `${siteBase()}?quote=${packQuoteSync()}#/contact` : '');
+  const currentQuoteLink = () => quoteLink || (siteBase() ? `${siteBase()}?quote=${packQuoteSync()}` : '');
 
   // Send: open Ahmed's WhatsApp chat directly with the full request (details, price, PDF link, InstaPay link).
   $('#quoteSend').addEventListener('click', () => {
